@@ -1,0 +1,16 @@
+@extends('layouts.app')
+
+@section('title', 'SPH — Smart Project Hub')
+
+@section('content')
+<div class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+    <div class="text-center p-5">
+        <h1 class="display-3 fw-bold text-primary"><i class="bi bi-diagram-3"></i> SPH</h1>
+        <p class="lead text-muted">Smart Project Hub — Manage your projects, teams, and work in one place.</p>
+        <div class="mt-4">
+            <a href="{{ route('login') }}" class="btn btn-primary btn-lg me-2"><i class="bi bi-box-arrow-in-right"></i> Sign In</a>
+            <a href="{{ route('register') }}" class="btn btn-outline-primary btn-lg"><i class="bi bi-person-plus"></i> Get Started</a>
+        </div>
+    </div>
+</div>
+@endsection
