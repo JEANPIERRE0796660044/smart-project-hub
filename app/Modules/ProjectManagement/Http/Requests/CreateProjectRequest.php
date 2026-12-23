@@ -19,7 +19,7 @@ class CreateProjectRequest extends FormRequest
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'budget' => 'nullable|numeric|min:0',
             'currency' => 'in:RWF,USD,EUR,UGX,KES',
-            'owner_id' => 'required|uuid|exists:users,id',
+            'owner_id' => 'required|integer|exists:users,id',
             'carbon_kg_estimated' => 'nullable|numeric|min:0',
             'is_public_transparency' => 'boolean',
             'location' => 'nullable|array',

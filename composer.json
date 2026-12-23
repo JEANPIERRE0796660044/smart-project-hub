@@ -7,7 +7,7 @@
         "laravel/sanctum": "^4.0",
         "spatie/laravel-permission": "^6.0",
         "spatie/laravel-activitylog": "^4.8",
-        "predis/predis": "^2.2"
+        "predis/predis": "^3.8"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

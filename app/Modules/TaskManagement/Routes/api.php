@@ -1,10 +1,10 @@
-﻿<?php
+<?php
 
 use App\Modules\TaskManagement\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth:sanctum', 'tenant'])
-    ->prefix('tasks')
+Route::middleware(['api', 'auth:sanctum', 'tenant'])
+    ->prefix('api/v1/tasks')
     ->group(function () {
         Route::get('/', [TaskController::class, 'index']);
         Route::post('/', [TaskController::class, 'store']);
