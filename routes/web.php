@@ -11,6 +11,9 @@ Route::post('/login', [WebController::class, 'login'])->name('login.post');
 Route::post('/logout', [WebController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/finance', [WebController::class, 'finance'])->name('finance.index');
+    Route::post('/finance/categories', [WebController::class, 'storeFinanceCategory'])->name('finance.categories.store');
+    Route::post('/finance/transactions', [WebController::class, 'storeFinanceTransaction'])->name('finance.transactions.store');
     Route::get('/dashboard', [WebController::class, 'dashboard'])->name('dashboard');
     Route::get('/projects', [WebController::class, 'projects'])->name('projects.index');
     Route::post('/projects', [WebController::class, 'storeProject'])->name('projects.store');

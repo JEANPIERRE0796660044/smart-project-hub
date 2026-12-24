@@ -1,5 +1,7 @@
 @extends('layouts.app')
-@section('title', 'Projects â€” SPH')
+
+@section('title', 'Projects — SPH')
+
 @section('content')
 <div class="p-3 p-md-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
@@ -11,12 +13,12 @@
             <table class="table table-hover mb-0">
                 <thead><tr><th>Code</th><th>Name</th><th>Status</th><th>Budget</th></tr></thead>
                 <tbody>
-                    @forelse( as )
+                    @forelse($projects as $p)
                     <tr>
-                        <td><code>{{ ->code }}</code></td>
-                        <td>{{ ->name }}</td>
-                        <td><span class="badge bg-info">{{ ->status }}</span></td>
-                        <td>{{ number_format(->budget ?? 0) }} {{ ->currency }}</td>
+                        <td><code>{{ $p->code }}</code></td>
+                        <td>{{ $p->name }}</td>
+                        <td><span class="badge bg-info">{{ $p->status }}</span></td>
+                        <td>{{ number_format($p->budget ?? 0) }} {{ $p->currency }}</td>
                     </tr>
                     @empty
                     <tr><td colspan="4" class="text-center text-muted py-4">No projects yet</td></tr>
@@ -26,6 +28,7 @@
         </div>
     </div>
 </div>
+
 <div class="modal fade" id="createModal">
     <div class="modal-dialog"><div class="modal-content">
         <form method="POST" action="{{ route('projects.store') }}">

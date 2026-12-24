@@ -120,4 +120,54 @@ class WebController extends Controller
 
         return redirect()->route('tasks.index')->with('success', 'Task created successfully.');
     }
+    public function finance()
+    {
+        $categories = \App\Modules\Finance\Models\FinanceCategory::orderBy('name')->get();
+        $transactions = \App\Modules\Finance\Models\FinanceTransaction::with('category', 'project')
+            ->orderBy('transaction_date', 'desc')
+            ->get();
+
+        $income = \App\Modules\Finance\Models\FinanceTransaction::where('type', 'income')->sum('amount');
+        $expense = \App\Modules\Finance\Models\FinanceTransaction::where('type', 'expense')->sum('amount');
+
+        return view('finance.index', compact('categories', 'transactions', 'income', 'expense'));
+    }
+
+    public function storeFinanceCategory(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'type' => 'required|in:income,expense',
+            'color' => 'nullable|string|max:20',
+        ]);
+
+        \App\Modules\Finance\Models\FinanceCategory::create($request->all());
+
+        return redirect()->route('finance.index')->with('success', 'Category created successfully.');
+    }
+
+    public function storeFinanceTransaction(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'category_id' => 'required|uuid|exists:finance_categories,id',
+            'type' => 'required|in:income,expense',
+            'amount' => 'required|numeric|min:0',
+            'description' => 'nullable|string|max:500',
+            'transaction_date' => 'required|date',
+        ]);
+
+        \App\Modules\Finance\Models\FinanceTransaction::create([
+            'tenant_id' => auth()->user()->tenant_id,
+            'category_id' => $request->category_id,
+            'type' => $request->type,
+            'code' => 'TXN-' . strtoupper(\Illuminate\Support\Str::random(6)),
+            'amount' => $request->amount,
+            'currency' => $request->currency ?? 'RWF',
+            'description' => $request->description,
+            'transaction_date' => $request->transaction_date,
+            'created_by' => auth()->id(),
+        ]);
+
+        return redirect()->route('finance.index')->with('success', 'Transaction created successfully.');
+    }
 }

@@ -36,6 +36,7 @@
             <a href="<?php echo e(route('dashboard')); ?>" class="<?php echo e(request()->routeIs('dashboard') ? 'active' : ''); ?>"><i class="bi bi-speedometer2"></i> Dashboard</a>
             <a href="<?php echo e(route('projects.index')); ?>" class="<?php echo e(request()->routeIs('projects.*') ? 'active' : ''); ?>"><i class="bi bi-folder"></i> Projects</a>
             <a href="<?php echo e(route('tasks.index')); ?>" class="<?php echo e(request()->routeIs('tasks.*') ? 'active' : ''); ?>"><i class="bi bi-check2-square"></i> Tasks</a>
+            <a href="<?php echo e(route('finance.index')); ?>" class="<?php echo e(request()->routeIs('finance.*') ? 'active' : ''); ?>"><i class="bi bi-cash-coin"></i> Finance</a>
         </nav>
         <div class="p-3 border-top border-secondary">
             <div class="mb-2 small"><?php echo e(auth()->user()->name); ?></div>
