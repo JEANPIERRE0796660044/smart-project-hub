@@ -15,4 +15,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects', [WebController::class, 'projects'])->name('projects.index');
     Route::post('/projects', [WebController::class, 'storeProject'])->name('projects.store');
     Route::get('/tasks', [WebController::class, 'tasks'])->name('tasks.index');
+    Route::post('/tasks', [WebController::class, 'storeTask'])->name('tasks.store');
 });

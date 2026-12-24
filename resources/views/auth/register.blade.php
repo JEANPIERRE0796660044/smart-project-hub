@@ -1,18 +1,11 @@
 @extends('layouts.app')
-
-@section('title', 'Register — SPH')
-
+@section('title', 'Register â€” SPH')
 @section('content')
-<div class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
-    <div class="card p-4" style="width: 480px;">
+<div class="d-flex align-items-center justify-content-center p-3" style="min-height: 100vh;">
+    <div class="card p-4 w-100" style="max-width: 480px;">
         <h3 class="mb-3"><i class="bi bi-person-plus"></i> Create Account</h3>
         <form method="POST" action="{{ route('register.post') }}">
             @csrf
-            @if($errors->any())
-                <div class="alert alert-danger">
-                    @foreach($errors->all() as $e) <div>{{ $e }}</div> @endforeach
-                </div>
-            @endif
             <div class="mb-3"><label class="form-label">Full Name</label><input type="text" name="name" class="form-control" value="{{ old('name') }}" required></div>
             <div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" value="{{ old('email') }}" required></div>
             <div class="row">

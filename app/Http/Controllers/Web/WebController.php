@@ -86,7 +86,38 @@ class WebController extends Controller
 
     public function tasks()
     {
-        $tasks = Task::orderBy('created_at', 'desc')->get();
-        return view('tasks.index', compact('tasks'));
+        $tasks = Task::with('project')->orderBy('created_at', 'desc')->get();
+        $projects = Project::orderBy('name')->get();
+        $users = User::where('tenant_id', auth()->user()->tenant_id)->orderBy('name')->get();
+        return view('tasks.index', compact('tasks', 'projects', 'users'));
+    }
+    public function storeTask(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'project_id' => 'required|exists:projects,id',
+            'status' => 'in:todo,in_progress,review,blocked,done',
+            'priority' => 'in:low,medium,high,urgent',
+            'due_date' => 'nullable|date',
+            'assignee_id' => 'nullable|integer|exists:users,id',
+        ]);
+
+        $project = Project::find($request->project_id);
+        $code = 'TSK-' . strtoupper(bin2hex(random_bytes(3)));
+
+        Task::create([
+            'tenant_id' => auth()->user()->tenant_id,
+            'project_id' => $project->id,
+            'code' => $code,
+            'title' => $request->title,
+            'description' => $request->description,
+            'status' => $request->status ?? 'todo',
+            'priority' => $request->priority ?? 'medium',
+            'due_date' => $request->due_date,
+            'assignee_id' => $request->assignee_id,
+            'created_by' => auth()->id(),
+        ]);
+
+        return redirect()->route('tasks.index')->with('success', 'Task created successfully.');
     }
 }
