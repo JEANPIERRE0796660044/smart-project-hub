@@ -357,4 +357,77 @@ class WebController extends Controller
     {
         return \Illuminate\Support\Facades\Storage::disk('public')->download($document->file_path, $document->name);
     }
+    public function payroll()
+    {
+        $periods = \App\Modules\Payroll\Models\PayrollPeriod::withCount('payslips')->orderBy('start_date', 'desc')->get();
+        $payslips = \App\Modules\Payroll\Models\Payslip::with('employee', 'period')->orderBy('created_at', 'desc')->limit(100)->get();
+
+        $totalNet = $payslips->sum('net_salary');
+        $paid = $payslips->where('status', 'paid')->count();
+
+        return view('payroll.index', compact('periods', 'payslips', 'totalNet', 'paid'));
+    }
+
+    public function storePayrollPeriod(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after:start_date',
+        ]);
+
+        \App\Modules\Payroll\Models\PayrollPeriod::create([
+            'tenant_id' => auth()->user()->tenant_id,
+            'name' => $request->name,
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
+            'status' => 'draft',
+        ]);
+
+        return redirect()->route('payroll.index')->with('success', 'Payroll period created.');
+    }
+
+    public function generatePayroll(\App\Modules\Payroll\Models\PayrollPeriod $period)
+    {
+        $employees = \App\Modules\HumanResources\Models\Employee::where('status', 'active')->get();
+        $created = 0;
+
+        foreach ($employees as $emp) {
+            if (\App\Modules\Payroll\Models\Payslip::where('payroll_period_id', $period->id)->where('employee_id', $emp->id)->exists()) continue;
+
+            $basic = (float) ($emp->salary ?? 0);
+            $allowances = $basic * 0.10;
+            $gross = $basic + $allowances;
+            $tax = $gross * 0.15;
+            $ss = $basic * 0.05;
+            $net = $gross - $tax - $ss;
+
+            \App\Modules\Payroll\Models\Payslip::create([
+                'tenant_id' => auth()->user()->tenant_id,
+                'payroll_period_id' => $period->id,
+                'employee_id' => $emp->id,
+                'payslip_number' => 'PS-' . strtoupper(\Illuminate\Support\Str::random(6)),
+                'basic_salary' => $basic,
+                'allowances' => $allowances,
+                'gross_salary' => $gross,
+                'tax' => $tax,
+                'social_security' => $ss,
+                'total_deductions' => $tax + $ss,
+                'net_salary' => $net,
+                'currency' => $emp->currency ?? 'RWF',
+                'status' => 'draft',
+            ]);
+            $created++;
+        }
+
+        $period->update(['status' => 'processing']);
+
+        return redirect()->route('payroll.index')->with('success', "Payslips generated: {$created}");
+    }
+
+    public function markPayslipPaid(\App\Modules\Payroll\Models\Payslip $payslip)
+    {
+        $payslip->update(['status' => 'paid', 'paid_at' => now()]);
+        return redirect()->route('payroll.index')->with('success', 'Payslip marked as paid.');
+    }
 }

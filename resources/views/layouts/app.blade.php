@@ -41,6 +41,7 @@
             <a href="{{ route('attendance.my') }}" class="{{ request()->routeIs('attendance.my') ? 'active' : '' }}"><i class="bi bi-person-clock"></i> My Attendance</a>
             <a href="{{ route('hr.index') }}" class="{{ request()->routeIs('hr.*') ? 'active' : '' }}"><i class="bi bi-people"></i> Human Resources</a>
             <a href="{{ route('documents.index') }}" class="{{ request()->routeIs('documents.*') ? 'active' : '' }}"><i class="bi bi-file-earmark-text"></i> Documents</a>
+            <a href="{{ route('payroll.index') }}" class="{{ request()->routeIs('payroll.*') ? 'active' : '' }}"><i class="bi bi-cash-stack"></i> Payroll</a>
         </nav>
         <div class="p-3 border-top border-secondary">
             <div class="mb-2 small">{{ auth()->user()->name }}</div>

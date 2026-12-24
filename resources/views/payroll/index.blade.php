@@ -1,0 +1,93 @@
+@extends('layouts.app')
+
+@section('title', 'Payroll — SPH')
+
+@section('content')
+<div class="p-3 p-md-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <h2 class="mb-0">Payroll</h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newPeriodModal"><i class="bi bi-plus"></i> New Period</button>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4"><div class="card p-3"><div class="text-muted small">Periods</div><div class="fs-2 fw-bold">{{ $periods->count() }}</div></div></div>
+        <div class="col-12 col-md-4"><div class="card p-3"><div class="text-muted small">Payslips</div><div class="fs-2 fw-bold">{{ $payslips->count() }}</div></div></div>
+        <div class="col-12 col-md-4"><div class="card p-3"><div class="text-muted small">Total Net</div><div class="fs-2 fw-bold">{{ number_format($totalNet) }} RWF</div></div></div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-white"><h5 class="mb-0">Payroll Periods</h5></div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>Name</th><th>Start</th><th>End</th><th>Status</th><th>Payslips</th><th></th></tr></thead>
+                <tbody>
+                    @forelse($periods as $p)
+                    <tr>
+                        <td>{{ $p->name }}</td>
+                        <td>{{ $p->start_date->format('Y-m-d') }}</td>
+                        <td>{{ $p->end_date->format('Y-m-d') }}</td>
+                        <td><span class="badge bg-info">{{ $p->status }}</span></td>
+                        <td>{{ $p->payslips_count }}</td>
+                        <td class="text-end">
+                            <form method="POST" action="{{ route('payroll.generate', $p) }}" class="d-inline">
+                                @csrf
+                                <button class="btn btn-sm btn-outline-primary"><i class="bi bi-gear"></i> Generate</button>
+                            </form>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr><td colspan="6" class="text-center text-muted py-4">No periods yet</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-white"><h5 class="mb-0">Payslips</h5></div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>#</th><th>Employee</th><th>Period</th><th>Gross</th><th>Deductions</th><th>Net</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    @forelse($payslips as $ps)
+                    <tr>
+                        <td><code>{{ $ps->payslip_number }}</code></td>
+                        <td>{{ $ps->employee->first_name ?? '—' }} {{ $ps->employee->last_name ?? '' }}</td>
+                        <td>{{ $ps->period->name ?? '—' }}</td>
+                        <td>{{ number_format($ps->gross_salary) }}</td>
+                        <td class="text-danger">{{ number_format($ps->total_deductions) }}</td>
+                        <td class="fw-bold">{{ number_format($ps->net_salary) }} {{ $ps->currency }}</td>
+                        <td><span class="badge bg-{{ $ps->status === 'paid' ? 'success' : 'secondary' }}">{{ $ps->status }}</span></td>
+                        <td class="text-end">
+                            @if($ps->status !== 'paid')
+                            <form method="POST" action="{{ route('payroll.payslips.paid', $ps) }}" class="d-inline">
+                                @csrf
+                                <button class="btn btn-sm btn-outline-success"><i class="bi bi-check"></i> Paid</button>
+                            </form>
+                            @endif
+                        </td>
+                    </tr>
+                    @empty
+                    <tr><td colspan="8" class="text-center text-muted py-4">No payslips yet</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="newPeriodModal">
+    <div class="modal-dialog"><div class="modal-content">
+        <form method="POST" action="{{ route('payroll.periods.store') }}">
+            @csrf
+            <div class="modal-header"><h5>New Payroll Period</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <div class="mb-3"><label class="form-label">Name *</label><input name="name" class="form-control" placeholder="December 2026" required></div>
+                <div class="mb-3"><label class="form-label">Start Date *</label><input name="start_date" type="date" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">End Date *</label><input name="end_date" type="date" class="form-control" required></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-primary">Create</button></div>
+        </form>
+    </div></div>
+</div>
+@endsection

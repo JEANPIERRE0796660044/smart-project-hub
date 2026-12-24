@@ -15,6 +15,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/attendance', [WebController::class, 'attendance'])->name('attendance.index');
     Route::get('/hr', [WebController::class, 'hr'])->name('hr.index');
     Route::get('/documents', [WebController::class, 'documents'])->name('documents.index');
+    Route::get('/payroll', [WebController::class, 'payroll'])->name('payroll.index');
+    Route::post('/payroll/periods', [WebController::class, 'storePayrollPeriod'])->name('payroll.periods.store');
+    Route::post('/payroll/periods/{period}/generate', [WebController::class, 'generatePayroll'])->name('payroll.generate');
+    Route::post('/payroll/payslips/{payslip}/paid', [WebController::class, 'markPayslipPaid'])->name('payroll.payslips.paid');
     Route::post('/documents/folders', [WebController::class, 'storeDocumentFolder'])->name('documents.folders.store');
     Route::post('/documents/upload', [WebController::class, 'uploadDocument'])->name('documents.upload');
     Route::get('/documents/{document}/download', [WebController::class, 'downloadDocument'])->name('documents.download');

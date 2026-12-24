@@ -1,0 +1,1 @@
+<?php /**PATH C:\Users\REB\sph\resources\views/tasks/index.blade.php ENDPATH**/ ?>

@@ -41,6 +41,7 @@
             <a href="<?php echo e(route('attendance.my')); ?>" class="<?php echo e(request()->routeIs('attendance.my') ? 'active' : ''); ?>"><i class="bi bi-person-clock"></i> My Attendance</a>
             <a href="<?php echo e(route('hr.index')); ?>" class="<?php echo e(request()->routeIs('hr.*') ? 'active' : ''); ?>"><i class="bi bi-people"></i> Human Resources</a>
             <a href="<?php echo e(route('documents.index')); ?>" class="<?php echo e(request()->routeIs('documents.*') ? 'active' : ''); ?>"><i class="bi bi-file-earmark-text"></i> Documents</a>
+            <a href="<?php echo e(route('payroll.index')); ?>" class="<?php echo e(request()->routeIs('payroll.*') ? 'active' : ''); ?>"><i class="bi bi-cash-stack"></i> Payroll</a>
         </nav>
         <div class="p-3 border-top border-secondary">
             <div class="mb-2 small"><?php echo e(auth()->user()->name); ?></div>
