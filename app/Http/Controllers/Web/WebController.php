@@ -115,8 +115,7 @@ class WebController extends Controller
             'priority' => $request->priority ?? 'medium',
             'due_date' => $request->due_date,
             'assignee_id' => $request->assignee_id,
-            'created_by' => auth()->id(),
-        ]);
+            'created_by' => auth()->id(), ]); $tx->save();
 
         return redirect()->route('tasks.index')->with('success', 'Task created successfully.');
     }
@@ -141,7 +140,7 @@ class WebController extends Controller
             'color' => 'nullable|string|max:20',
         ]);
 
-        \App\Modules\Finance\Models\FinanceCategory::create($request->all());
+        \App\Modules\Finance\Models\FinanceCategory::create(['tenant_id' => auth()->user()->tenant_id, 'name' => $request->name, 'type' => $request->type, 'color' => $request->color]);
 
         return redirect()->route('finance.index')->with('success', 'Category created successfully.');
     }
@@ -156,7 +155,7 @@ class WebController extends Controller
             'transaction_date' => 'required|date',
         ]);
 
-        \App\Modules\Finance\Models\FinanceTransaction::create([
+        $tx = new \App\Modules\Finance\Models\FinanceTransaction(); $tx->tenant_id = auth()->user()->tenant_id; $tx->fill([
             'tenant_id' => auth()->user()->tenant_id,
             'category_id' => $request->category_id,
             'type' => $request->type,
@@ -165,8 +164,7 @@ class WebController extends Controller
             'currency' => $request->currency ?? 'RWF',
             'description' => $request->description,
             'transaction_date' => $request->transaction_date,
-            'created_by' => auth()->id(),
-        ]);
+            'created_by' => auth()->id(), ]); $tx->save();
 
         return redirect()->route('finance.index')->with('success', 'Transaction created successfully.');
     }

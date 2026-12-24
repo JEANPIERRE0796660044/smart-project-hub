@@ -12,7 +12,7 @@ class FinanceCategory extends Model
 {
     use HasUuids, SoftDeletes, BelongsToTenant;
 
-    protected $fillable = ['name', 'type', 'color'];
+    protected $fillable = ['tenant_id', 'name', 'type', 'color'];
 
     public function transactions(): HasMany
     {

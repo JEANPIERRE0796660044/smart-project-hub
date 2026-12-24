@@ -15,7 +15,7 @@ class FinanceTransaction extends Model
     use HasUuids, SoftDeletes, BelongsToTenant;
 
     protected $fillable = [
-        'category_id', 'type', 'code', 'amount', 'currency',
+        'tenant_id', 'tenant_id', 'tenant_id', 'tenant_id', 'category_id', 'type', 'code', 'amount', 'currency',
         'description', 'transaction_date', 'reference', 'payment_method',
         'project_id', 'created_by',
     ];
