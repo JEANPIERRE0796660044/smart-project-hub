@@ -240,4 +240,66 @@ class WebController extends Controller
 
         return view('attendance.my', compact('myToday', 'myRecords'));
     }
+    public function hr()
+    {
+        $departments = \App\Modules\HumanResources\Models\Department::withCount('employees')->orderBy('name')->get();
+        $employees = \App\Modules\HumanResources\Models\Employee::with('department')->orderBy('created_at', 'desc')->get();
+
+        $total = $employees->count();
+        $active = $employees->where('status', 'active')->count();
+        $onLeave = $employees->where('status', 'on_leave')->count();
+
+        return view('hr.index', compact('departments', 'employees', 'total', 'active', 'onLeave'));
+    }
+
+    public function storeDepartment(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'code' => 'nullable|string|max:50',
+        ]);
+
+        \App\Modules\HumanResources\Models\Department::create([
+            'tenant_id' => auth()->user()->tenant_id,
+            'name' => $request->name,
+            'code' => $request->code,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('hr.index')->with('success', 'Department created successfully.');
+    }
+
+    public function storeEmployee(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'email' => 'nullable|email|max:255',
+            'phone' => 'nullable|string|max:20',
+            'position' => 'nullable|string|max:255',
+            'department_id' => 'nullable|uuid|exists:departments,id',
+            'employment_type' => 'in:full_time,part_time,contract,intern',
+            'status' => 'in:active,on_leave,suspended,terminated',
+            'hire_date' => 'nullable|date',
+            'salary' => 'nullable|numeric|min:0',
+        ]);
+
+        \App\Modules\HumanResources\Models\Employee::create([
+            'tenant_id' => auth()->user()->tenant_id,
+            'department_id' => $request->department_id,
+            'employee_code' => 'EMP-' . strtoupper(\Illuminate\Support\Str::random(6)),
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'position' => $request->position,
+            'employment_type' => $request->employment_type ?? 'full_time',
+            'status' => $request->status ?? 'active',
+            'hire_date' => $request->hire_date,
+            'salary' => $request->salary,
+            'currency' => 'RWF',
+        ]);
+
+        return redirect()->route('hr.index')->with('success', 'Employee created successfully.');
+    }
 }
