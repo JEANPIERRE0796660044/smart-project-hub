@@ -302,4 +302,59 @@ class WebController extends Controller
 
         return redirect()->route('hr.index')->with('success', 'Employee created successfully.');
     }
+    public function documents()
+    {
+        $folders = \App\Modules\DocumentManagement\Models\DocumentFolder::withCount('documents')->orderBy('name')->get();
+        $documents = \App\Modules\DocumentManagement\Models\Document::with('folder', 'uploader')->orderBy('created_at', 'desc')->get();
+
+        return view('documents.index', compact('folders', 'documents'));
+    }
+
+    public function storeDocumentFolder(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        \App\Modules\DocumentManagement\Models\DocumentFolder::create([
+            'tenant_id' => auth()->user()->tenant_id,
+            'name' => $request->name,
+            'description' => $request->description,
+            'color' => $request->color,
+        ]);
+
+        return redirect()->route('documents.index')->with('success', 'Folder created successfully.');
+    }
+
+    public function uploadDocument(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'file' => 'required|file|max:20480',
+            'folder_id' => 'nullable|uuid|exists:document_folders,id',
+        ]);
+
+        $tenantId = auth()->user()->tenant_id;
+        $file = $request->file('file');
+        $path = $file->store("documents/{$tenantId}", 'public');
+
+        \App\Modules\DocumentManagement\Models\Document::create([
+            'tenant_id' => $tenantId,
+            'folder_id' => $request->folder_id,
+            'name' => $request->name,
+            'description' => $request->description,
+            'file_path' => $path,
+            'file_size' => $file->getSize(),
+            'mime_type' => $file->getMimeType(),
+            'uploaded_by' => auth()->id(),
+        ]);
+
+        return redirect()->route('documents.index')->with('success', 'Document uploaded successfully.');
+    }
+
+    public function downloadDocument(\App\Modules\DocumentManagement\Models\Document $document)
+    {
+        return \Illuminate\Support\Facades\Storage::disk('public')->download($document->file_path, $document->name);
+    }
 }
