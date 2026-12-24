@@ -3261,3 +3261,38 @@
 #60 C:/Users/REB/sph/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('C://Users//REB//sp...')
 #61 {main}
 "} 
+[2026-12-24 05:37:10] local.ERROR: Command "session:clear" is not defined.
+
+Did you mean one of these?
+    activitylog:clean
+    auth:clear-resets
+    cache:clear
+    config:clear
+    event:clear
+    optimize:clear
+    queue:clear
+    route:clear
+    schedule:clear-cache
+    session:table
+    view:clear {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"session:clear\" is not defined.
+
+Did you mean one of these?
+    activitylog:clean
+    auth:clear-resets
+    cache:clear
+    config:clear
+    event:clear
+    optimize:clear
+    queue:clear
+    route:clear
+    schedule:clear-cache
+    session:table
+    view:clear at C:/Users/REB/sph/vendor/symfony/console/Application.php:760)
+[stacktrace]
+#0 C:/Users/REB/sph/vendor/symfony/console/Application.php(299): Symfony/Component/Console/Application->find('session:clear')
+#1 C:/Users/REB/sph/vendor/symfony/console/Application.php(196): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#2 C:/Users/REB/sph/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/Users/REB/sph/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/Users/REB/sph/artisan(7): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#5 {main}
+"} 
