@@ -12,6 +12,10 @@ Route::post('/logout', [WebController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
     Route::get('/finance', [WebController::class, 'finance'])->name('finance.index');
+    Route::get('/attendance', [WebController::class, 'attendance'])->name('attendance.index');
+    Route::get('/attendance/my', [WebController::class, 'myAttendance'])->name('attendance.my');
+    Route::post('/attendance/clock-in', [WebController::class, 'clockIn'])->name('attendance.clock-in');
+    Route::post('/attendance/clock-out', [WebController::class, 'clockOut'])->name('attendance.clock-out');
     Route::post('/finance/categories', [WebController::class, 'storeFinanceCategory'])->name('finance.categories.store');
     Route::post('/finance/transactions', [WebController::class, 'storeFinanceTransaction'])->name('finance.transactions.store');
     Route::get('/dashboard', [WebController::class, 'dashboard'])->name('dashboard');

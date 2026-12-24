@@ -37,6 +37,8 @@
             <a href="{{ route('projects.index') }}" class="{{ request()->routeIs('projects.*') ? 'active' : '' }}"><i class="bi bi-folder"></i> Projects</a>
             <a href="{{ route('tasks.index') }}" class="{{ request()->routeIs('tasks.*') ? 'active' : '' }}"><i class="bi bi-check2-square"></i> Tasks</a>
             <a href="{{ route('finance.index') }}" class="{{ request()->routeIs('finance.*') ? 'active' : '' }}"><i class="bi bi-cash-coin"></i> Finance</a>
+            <a href="{{ route('attendance.index') }}" class="{{ request()->routeIs('attendance.index') ? 'active' : '' }}"><i class="bi bi-clock"></i> Attendance (Bose)</a>
+            <a href="{{ route('attendance.my') }}" class="{{ request()->routeIs('attendance.my') ? 'active' : '' }}"><i class="bi bi-person-clock"></i> My Attendance</a>
         </nav>
         <div class="p-3 border-top border-secondary">
             <div class="mb-2 small">{{ auth()->user()->name }}</div>

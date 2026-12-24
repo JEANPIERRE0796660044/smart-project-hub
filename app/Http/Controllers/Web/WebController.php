@@ -168,4 +168,76 @@ class WebController extends Controller
 
         return redirect()->route('finance.index')->with('success', 'Transaction created successfully.');
     }
+    public function attendance()
+    {
+        $records = \App\Modules\Attendance\Models\AttendanceRecord::with('user')
+            ->orderBy('date', 'desc')
+            ->orderBy('created_at', 'desc')
+            ->limit(100)
+            ->get();
+
+        $today = now()->toDateString();
+        $present = \App\Modules\Attendance\Models\AttendanceRecord::whereDate('date', $today)->where('status', 'present')->count();
+        $absent = \App\Modules\Attendance\Models\AttendanceRecord::whereDate('date', $today)->where('status', 'absent')->count();
+        $onLeave = \App\Modules\Attendance\Models\AttendanceRecord::whereDate('date', $today)->where('status', 'leave')->count();
+
+        $myToday = \App\Modules\Attendance\Models\AttendanceRecord::where('user_id', auth()->id())
+            ->whereDate('date', $today)
+            ->first();
+
+        return view('attendance.index', compact('records', 'present', 'absent', 'onLeave', 'myToday'));
+    }
+
+    public function clockIn()
+    {
+        $user = auth()->user();
+        $today = now()->toDateString();
+
+        $record = \App\Modules\Attendance\Models\AttendanceRecord::where('user_id', $user->id)
+            ->whereDate('date', $today)
+            ->first();
+
+        if (!$record) {
+            \App\Modules\Attendance\Models\AttendanceRecord::create([
+                'tenant_id' => $user->tenant_id,
+                'user_id' => $user->id,
+                'date' => $today,
+                'clock_in' => now(),
+                'status' => 'present',
+                'created_by' => $user->id,
+            ]);
+        }
+
+        return redirect()->route('attendance.index')->with('success', 'Clocked in successfully.');
+    }
+
+    public function clockOut()
+    {
+        $user = auth()->user();
+        $today = now()->toDateString();
+
+        $record = \App\Modules\Attendance\Models\AttendanceRecord::where('user_id', $user->id)
+            ->whereDate('date', $today)
+            ->first();
+
+        if ($record) {
+            $record->update(['clock_out' => now()]);
+        }
+
+        return redirect()->route('attendance.index')->with('success', 'Clocked out successfully.');
+    }
+    public function myAttendance()
+    {
+        $today = now()->toDateString();
+        $myToday = \App\Modules\Attendance\Models\AttendanceRecord::where('user_id', auth()->id())
+            ->whereDate('date', $today)
+            ->first();
+
+        $myRecords = \App\Modules\Attendance\Models\AttendanceRecord::where('user_id', auth()->id())
+            ->orderBy('date', 'desc')
+            ->limit(30)
+            ->get();
+
+        return view('attendance.my', compact('myToday', 'myRecords'));
+    }
 }

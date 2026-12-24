@@ -37,6 +37,8 @@
             <a href="<?php echo e(route('projects.index')); ?>" class="<?php echo e(request()->routeIs('projects.*') ? 'active' : ''); ?>"><i class="bi bi-folder"></i> Projects</a>
             <a href="<?php echo e(route('tasks.index')); ?>" class="<?php echo e(request()->routeIs('tasks.*') ? 'active' : ''); ?>"><i class="bi bi-check2-square"></i> Tasks</a>
             <a href="<?php echo e(route('finance.index')); ?>" class="<?php echo e(request()->routeIs('finance.*') ? 'active' : ''); ?>"><i class="bi bi-cash-coin"></i> Finance</a>
+            <a href="<?php echo e(route('attendance.index')); ?>" class="<?php echo e(request()->routeIs('attendance.index') ? 'active' : ''); ?>"><i class="bi bi-clock"></i> Attendance (Bose)</a>
+            <a href="<?php echo e(route('attendance.my')); ?>" class="<?php echo e(request()->routeIs('attendance.my') ? 'active' : ''); ?>"><i class="bi bi-person-clock"></i> My Attendance</a>
         </nav>
         <div class="p-3 border-top border-secondary">
             <div class="mb-2 small"><?php echo e(auth()->user()->name); ?></div>
