@@ -1,5 +1,5 @@
 FROM php:8.3-cli
-RUN apt-get update && apt-get install -y git unzip libpq-dev libzip-dev libicu-dev && docker-php-ext-install pdo pdo_pgsql pgsql mbstring bcmath intl zip && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y git unzip libpq-dev libzip-dev libicu-dev libonig-dev && docker-php-ext-install pdo pdo_pgsql pgsql mbstring bcmath intl zip && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
